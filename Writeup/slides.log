@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.10.29)  19 MAR 2026 15:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.10.29)  17 DEC 2026 09:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1146,19 +1146,19 @@ pt>
 File: ../Analysis/data/reference/ButteCo_TractMap.pdf Graphic file (type pdf)
 <use ../Analysis/data/reference/ButteCo_TractMap.pdf>
 Package pdftex.def Info: ../Analysis/data/reference/ButteCo_TractMap.pdf  used 
-on input line 179.
+on input line 178.
 (pdftex.def)             Requested size: 176.16118pt x 156.46698pt.
  [7
 
  <../Analysis/data/reference/ButteCo_TractMap.pdf>]
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <12> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 202.
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 201.
 
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <8> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 202.
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 201.
 
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <6> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 202.
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 201.
 
 
 [8
@@ -1167,22 +1167,22 @@ LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <6> not available
 
 ]
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <10> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 251.
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 250.
 
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <7> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 251.
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 250.
 
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <5> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 251.
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 250.
 
 LaTeX Font Info:    Trying to load font information for TS1+cmss on input line 
-251.
+250.
 
 (C:\Users\Sandler\AppData\Local\Programs\MiKTeX\tex/latex/base\ts1cmss.fd
 File: ts1cmss.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
 LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <10.95> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 251.
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 250.
 
 
 [10
@@ -1196,7 +1196,7 @@ File: ../Analysis/graphs/descriptive/total_jobs_trend_wac.png Graphic file (typ
 e png)
 <use ../Analysis/graphs/descriptive/total_jobs_trend_wac.png>
 Package pdftex.def Info: ../Analysis/graphs/descriptive/total_jobs_trend_wac.pn
-g  used on input line 290.
+g  used on input line 289.
 (pdftex.def)             Requested size: 366.98073pt x 128.84866pt.
  [12
 
@@ -1207,7 +1207,7 @@ File: ../Analysis/graphs/synthetic_control/synthetic_control.png Graphic file (
 type png)
 <use ../Analysis/graphs/synthetic_control/synthetic_control.png>
 Package pdftex.def Info: ../Analysis/graphs/synthetic_control/synthetic_control
-.png  used on input line 303.
+.png  used on input line 302.
 (pdftex.def)             Requested size: 263.54326pt x 156.48991pt.
 
 [13
@@ -1221,7 +1221,7 @@ File: ../Analysis/graphs/synthetic_control/paradise_vs_donors.png Graphic file
 (type png)
 <use ../Analysis/graphs/synthetic_control/paradise_vs_donors.png>
 Package pdftex.def Info: ../Analysis/graphs/synthetic_control/paradise_vs_donor
-s.png  used on input line 325.
+s.png  used on input line 324.
 (pdftex.def)             Requested size: 246.12227pt x 142.25922pt.
  [15
 
@@ -1232,7 +1232,7 @@ File: ../Analysis/graphs/synthetic_control/placebo_tests.png Graphic file (type
  png)
 <use ../Analysis/graphs/synthetic_control/placebo_tests.png>
 Package pdftex.def Info: ../Analysis/graphs/synthetic_control/placebo_tests.png
-  used on input line 336.
+  used on input line 335.
 (pdftex.def)             Requested size: 323.80666pt x 113.58093pt.
  [16
 
@@ -1252,7 +1252,7 @@ File: ../Analysis/graphs/spillover/spillover_synthetic_chico.png Graphic file (
 type png)
 <use ../Analysis/graphs/spillover/spillover_synthetic_chico.png>
 Package pdftex.def Info: ../Analysis/graphs/spillover/spillover_synthetic_chico
-.png  used on input line 385.
+.png  used on input line 386.
 (pdftex.def)             Requested size: 215.86292pt x 75.6868pt.
 <../Analysis/graphs/spillover/spillover_synthetic_other_butte.png, id=306, 1003
 .1076pt x 351.714pt>
@@ -1260,7 +1260,7 @@ File: ../Analysis/graphs/spillover/spillover_synthetic_other_butte.png Graphic
 file (type png)
 <use ../Analysis/graphs/spillover/spillover_synthetic_other_butte.png>
 Package pdftex.def Info: ../Analysis/graphs/spillover/spillover_synthetic_other
-_butte.png  used on input line 385.
+_butte.png  used on input line 386.
 (pdftex.def)             Requested size: 215.86292pt x 75.6868pt.
  [18
 
@@ -1273,7 +1273,7 @@ File: ../Analysis/graphs/migration/migration_pre_post_comparison.png Graphic fi
 le (type png)
 <use ../Analysis/graphs/migration/migration_pre_post_comparison.png>
 Package pdftex.def Info: ../Analysis/graphs/migration/migration_pre_post_compar
-ison.png  used on input line 411.
+ison.png  used on input line 415.
 (pdftex.def)             Requested size: 315.89536pt x 156.4901pt.
  [20
 
@@ -1284,40 +1284,64 @@ File: ../Analysis/graphs/migration/migration_by_region.png Graphic file (type p
 ng)
 <use ../Analysis/graphs/migration/migration_by_region.png>
 Package pdftex.def Info: ../Analysis/graphs/migration/migration_by_region.png  
-used on input line 433.
+used on input line 437.
 (pdftex.def)             Requested size: 237.45824pt x 87.82565pt.
  [21
 
  <../Analysis/graphs/migration/migration_by_region.png>]
+<../Analysis/graphs/migration/migrate_paradise_destinations_2019.png, id=332, 8
+07.4968pt x 380.622pt>
+File: ../Analysis/graphs/migration/migrate_paradise_destinations_2019.png Graph
+ic file (type png)
+<use ../Analysis/graphs/migration/migrate_paradise_destinations_2019.png>
+Package pdftex.def Info: ../Analysis/graphs/migration/migrate_paradise_destinat
+ions_2019.png  used on input line 469.
+(pdftex.def)             Requested size: 272.90765pt x 128.63731pt.
+
 [22
 
-] [23
+ <../Analysis/graphs/migration/migrate_paradise_destinations_2019.png>]
+<../Analysis/graphs/spillover/vacancy_active_addresses.png, id=340, 881.694pt x
+ 321.3606pt>
+File: ../Analysis/graphs/spillover/vacancy_active_addresses.png Graphic file (t
+ype png)
+<use ../Analysis/graphs/spillover/vacancy_active_addresses.png>
+Package pdftex.def Info: ../Analysis/graphs/spillover/vacancy_active_addresses.
+png  used on input line 484.
+(pdftex.def)             Requested size: 304.44037pt x 110.96268pt.
 
-] [24
+[23
+
+ <../Analysis/graphs/spillover/vacancy_active_addresses.png>] [24
+
+] [25
+
+]
+[26
 
 ]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\translate ' on input line 485.
+(hyperref)                removing `\translate ' on input line 533.
 
-<../Analysis/graphs/homelessness/homelessness_pit_counts.png, id=382, 714.9912p
+<../Analysis/graphs/homelessness/homelessness_pit_counts.png, id=398, 714.9912p
 t x 569.0058pt>
 File: ../Analysis/graphs/homelessness/homelessness_pit_counts.png Graphic file 
 (type png)
 <use ../Analysis/graphs/homelessness/homelessness_pit_counts.png>
 Package pdftex.def Info: ../Analysis/graphs/homelessness/homelessness_pit_count
-s.png  used on input line 497.
+s.png  used on input line 545.
 (pdftex.def)             Requested size: 178.75827pt x 142.25978pt.
-[25
-
- <../Analysis/graphs/homelessness/homelessness_pit_counts.png>] [26
-
-]
 [27
 
-] [28
+ <../Analysis/graphs/homelessness/homelessness_pit_counts.png>] [28
 
-] [29
+]
+[29
+
+] [30
+
+] [31
 
 ]
 \tf@nav=\write6
@@ -1338,10 +1362,10 @@ Package rerunfilecheck Info: File `slides.out' has not changed.
 (rerunfilecheck)             Checksum: 85B3FADA84BCA3CE5309AA7E7166BF0E;950.
  ) 
 Here is how much of TeX's memory you used:
- 27704 strings out of 474485
- 594703 string characters out of 5742789
+ 27733 strings out of 474485
+ 596097 string characters out of 5742789
  1939542 words of memory out of 5000000
- 49410 multiletter control sequences out of 15000+600000
+ 49435 multiletter control sequences out of 15000+600000
  579002 words of font info for 104 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  128i,12n,123p,383b,1031s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1361,9 +1385,9 @@ X/fonts/type1/public/amsfonts/cm/cmssi12.pfb><C:/Users/Sandler/AppData/Local/Pr
 ograms/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi8.pfb><C:/Users/Sandler/AppDa
 ta/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Sa
 ndler/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on slides.pdf (29 pages, 7848013 bytes).
+Output written on slides.pdf (31 pages, 8055275 bytes).
 PDF statistics:
- 489 PDF objects out of 1000 (max. 8388607)
- 68 named destinations out of 1000 (max. 500000)
- 389 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 507 PDF objects out of 1000 (max. 8388607)
+ 72 named destinations out of 1000 (max. 500000)
+ 399 words of extra memory for PDF output out of 10000 (max. 10000000)
 

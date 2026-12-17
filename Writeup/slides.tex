@@ -118,10 +118,8 @@
 
 \begin{frame}{Slow Recovery: Still Far Below Pre-Fire Levels}
   \begin{itemize}
-    \item By 2023, \textbf{Paradise employment stood at 39\%} of its 2017 level
-          (synthetic control estimate: 61\% below counterfactual)
-    \item Population estimates suggest fewer than \textbf{8,000 residents}
-          had returned to Paradise by 2023 (pre-fire: $\approx$27,000)
+    \item By 2024, \textbf{Paradise employment stood at 36\%} of its 2017 level
+          (synthetic control estimate: 64\% below counterfactual)
     \item Despite some rebuilding activity (construction employment up),
           the commercial and healthcare base has not returned
     \item This paper quantifies the \textbf{magnitude, sectoral composition,
@@ -138,10 +136,11 @@
     \toprule
     \textbf{Dataset} & \textbf{Source} & \textbf{Coverage} \\
     \midrule
-    LODES WAC/RAC & U.S.\ Census Bureau & 2013--2023, CA census blocks \\
-    LODES OD & U.S.\ Census Bureau & 2013--2023, CA block-pairs \\
+    LODES WAC/RAC & U.S.\ Census Bureau & 2013--2024, CA census blocks \\
+    LODES OD & U.S.\ Census Bureau & 2013--2024, CA block-pairs \\
     IRS SOI Migration & IRS Statistics of Income & 2012--2022, county pairs \\
-    USPS Vacancy & USPS / HUD & Quarterly, tract level \\
+    MIGRATE v1.0 & IPUMS NHGIS & 2016--2019, block-group pairs \\
+    USPS Vacancy & USPS / HUD & 2016--2023, quarterly tracts \\
     HUD PIT Counts & HUD AHAR & 2007--2024, CoC level \\
     \bottomrule
   \end{tabular}
@@ -149,8 +148,8 @@
   \begin{itemize}
     \item \textbf{WAC}: Jobs by \emph{workplace} location
           (captures where people work in Paradise)
-    \item \textbf{RAC}: Jobs by \emph{residence} location
-          (captures where Paradise residents work)
+    \item \textbf{RAC}: Workers by \emph{residence} location
+          (counts employed people who live in Paradise)
     \item \textbf{OD}: Linked worker--workplace pairs
   \end{itemize}
 \end{frame}
@@ -191,13 +190,13 @@
   \vspace{-0.5em}
   \begin{itemize}
     \item $\textit{Post}_t = 1$ for $t \geq 2019$ (fire occurred Nov 2018;
-          2018 LODES is annual and partially treated)
+          LODES measures jobs as of April 1, so 2018 is pre-fire)
     \item $\delta_t$: year fixed effects
     \item $\mathbf{X}_i$: 2017 baseline controls ---
           prime-age worker share, education composition, female share
     \item Standard errors \textbf{clustered at the census tract level}
-    \item $\hat{\beta}$: average annual job loss per block in Paradise
-          relative to the rest of Butte County
+    \item $\hat{\beta}$: average change per block in Paradise relative to the rest
+          of Butte County --- in jobs (WAC) or employed residents (RAC)
   \end{itemize}
 \end{frame}
 
@@ -205,7 +204,7 @@
   \begin{itemize}
     \item Creates a ``synthetic Paradise'' --- a weighted combination of
           non-Butte California tracts that best match Paradise's
-          \textbf{pre-fire employment trajectory} (2013--2017)
+          \textbf{pre-fire employment trajectory} (2013--2018)
     \item Weights chosen to minimize pre-treatment MSE;
           all data normalized to \textbf{2017 = 100}
     \item Donor pool: $\geq$500 jobs in 2017; top-500 selected by
@@ -228,25 +227,25 @@
       \toprule
       \textbf{Outcome} & \textbf{DiD Coef.} & \textbf{Std.\ Err.} & \textbf{p-value} \\
       \midrule
-      Total Jobs          & $-26.5$\phantom{0} & $8.9$\phantom{0} & $0.003$\,*** \\
+      Total Jobs          & $-26.8$\phantom{0} & $9.3$\phantom{0} & $0.004$\,*** \\
       \midrule
       \textit{By sector:} & & & \\
-      \quad Retail Trade  & $-3.1$\phantom{0}  & $0.9$\phantom{0} & $<0.001$\,*** \\
-      \quad Health Care   & $-18.4$\phantom{0} & $8.5$\phantom{0} & $0.030$\,**  \\
-      \quad Accommodation \& Food & $-2.1$\phantom{0} & $1.0$\phantom{0} & $0.040$\,** \\
-      \quad Construction  & $+0.04$            & $0.4$\phantom{0} & $0.902$       \\
-      \quad Education     & $-0.1$\phantom{0}  & $1.0$\phantom{0} & $0.900$       \\
-      \quad Public Admin  & $-0.1$\phantom{0}  & $0.1$\phantom{0} & $0.539$       \\
+      \quad Retail Trade  & $-3.0$\phantom{0}  & $0.9$\phantom{0} & $<0.001$\,*** \\
+      \quad Health Care   & $-19.2$\phantom{0} & $8.9$\phantom{0} & $0.032$\,**  \\
+      \quad Accommodation \& Food & $-2.0$\phantom{0} & $1.0$\phantom{0} & $0.050$\,* \\
+      \quad Construction  & $+0.1$\phantom{0}  & $0.4$\phantom{0} & $0.727$       \\
+      \quad Education     & $-0.2$\phantom{0}  & $1.0$\phantom{0} & $0.862$       \\
+      \quad Public Admin  & $-0.1$\phantom{0}  & $0.1$\phantom{0} & $0.389$       \\
       \midrule
       \textit{By earnings:} & & & \\
-      \quad Low ($\leq$\$1,250/mo)    & $-7.3$\phantom{0} & $1.8$\phantom{0} & $<0.001$\,*** \\
-      \quad Medium (\$1,251--\$3,333) & $-8.4$\phantom{0} & $2.9$\phantom{0} & $0.004$\,***  \\
-      \quad High ($>$\$3,333/mo)      & $-10.8$\phantom{0} & $5.3$\phantom{0} & $0.042$\,**  \\
+      \quad Low ($\leq$\$1,250/mo)    & $-7.3$\phantom{0} & $1.9$\phantom{0} & $<0.001$\,*** \\
+      \quad Medium (\$1,251--\$3,333) & $-8.4$\phantom{0} & $3.1$\phantom{0} & $0.008$\,***  \\
+      \quad High ($>$\$3,333/mo)      & $-11.1$\phantom{0} & $5.4$\phantom{0} & $0.039$\,**  \\
       \bottomrule
     \end{tabular}
     \caption{DiD estimates, WAC (workplace). Controls: prime-age share,
     education composition, female share (2017 baseline). SE clustered by tract.
-    $N = 20{,}885$.}
+    $N = 22{,}784$.}
   \end{table}
 \end{frame}
 
@@ -255,28 +254,28 @@
     \begin{column}{0.5\textwidth}
       \textbf{WAC} (jobs at Paradise workplaces)
       \begin{itemize}
-        \item Total: $-26.5$*** (SD $8.9$)
-        \item Health Care dominates: $-18.4$**
+        \item Total: $-26.8$*** (SE $9.3$)
+        \item Health Care dominates: $-19.2$**
         \item Construction: \emph{insignificant}
               (consistent with rebuilding activity)
-        \item High earnings most affected in absolute terms ($-10.8$**)
+        \item High earnings most affected in absolute terms ($-11.1$**)
       \end{itemize}
     \end{column}
     \begin{column}{0.5\textwidth}
-      \textbf{RAC} (jobs held by Paradise residents)
+      \textbf{RAC} (employed residents of Paradise)
       \begin{itemize}
-        \item Total: $-24.7$*** (SD $2.3$)
+        \item Total: $-24.4$*** (SE $2.1$)
         \item \emph{All} sectors and earnings tiers significant
         \item Narrower standard errors: residents dispersed to many blocks
-        \item Suggests displacement was near-complete ---
-              Paradise residents lost jobs across all categories
+        \item Employed residents fell \textbf{76\%}, 2018--2020: people
+              who \emph{moved away} or stopped working
       \end{itemize}
     \end{column}
   \end{columns}
-  \vspace{1em}
+  \vspace{0.5em}
   \begin{block}{Key takeaway}
-    Both local jobs \emph{and} employed residents were wiped out.
-    The labor market disruption was total, not sector-specific.
+    Paradise lost both its jobs \emph{and} its working residents. Job losses were
+    concentrated in a few sectors; the loss of employed residents spans all of them.
   \end{block}
 \end{frame}
 
@@ -305,12 +304,12 @@
 \begin{frame}{Synthetic Control: Key Estimates}
   \begin{itemize}
     \item \textbf{Pre-treatment fit}: RMSE $\approx 0$ ---
-          synthetic control matches Paradise exactly in 2013--2017
-    \item \textbf{2019}: Paradise at 46.4 vs.\ synthetic 101.4
-          $\Rightarrow$ gap of $\mathbf{-54.9}$ index points ($-54$\% relative)
-    \item \textbf{2023}: Paradise at 39.2 vs.\ synthetic 103.5
-          $\Rightarrow$ gap of $\mathbf{-64.3}$ index points ($-62$\% relative)
-    \item Paradise employment in 2023 is \textbf{61\% below} what the
+          synthetic control matches Paradise almost exactly in 2013--2018
+    \item \textbf{2019}: Paradise at 46.4 vs.\ synthetic 99.6
+          $\Rightarrow$ gap of $\mathbf{-53.2}$ index points ($-53$\% relative)
+    \item \textbf{2024}: Paradise at 36.4 vs.\ synthetic 101.7
+          $\Rightarrow$ gap of $\mathbf{-65.3}$ index points ($-64$\% relative)
+    \item Paradise employment in 2024 is \textbf{64\% below} what the
           synthetic control predicts it would have been without the fire
   \end{itemize}
 \end{frame}
@@ -330,8 +329,8 @@
     \includegraphics[width=0.75\textwidth,height=5cm,keepaspectratio]{placebo_tests.png}
     \caption{Distribution of synthetic control treatment effects for 100
     randomly selected California donor tracts (placebos). Paradise's estimated
-    effect (red line) falls well below the distribution,
-    confirming the magnitude is not due to chance.}
+    effect (dashed line) is more negative than all but two of 99 well-fitting
+    placebos ($p = 0.03$; post/pre RMSPE ratio test $p = 0.05$).}
   \end{figure}
 \end{frame}
 
@@ -345,16 +344,17 @@
       \begin{itemize}
         \item If displaced Paradise businesses/residents relocated to Chico,
               the Butte County \emph{control group} in the DiD would be contaminated
-              --- leading to underestimates of Paradise's loss
+              --- leading the DiD to \emph{overstate} Paradise's loss
         \item We apply synthetic control to \textbf{Chico} using Rest-of-CA donors
               to test for employment gains
         \item Result: \textbf{Chico employment barely changed}
           \begin{itemize}
             \item 2017: 49,029 jobs
             \item 2019: 50,010 jobs (+2.0\%)
-            \item 2023: 48,195 jobs ($-1.7$\% from 2017)
+            \item 2024: 47,978 jobs ($-2.1$\% from 2017)
           \end{itemize}
-        \item Synthetic control gap for Chico is small and fades by 2023
+        \item Chico has \textbf{fallen behind} its synthetic control: gap of $-0.8$ index points
+              in 2019, $-7.1$ in 2024
       \end{itemize}
     \end{column}
     \begin{column}{0.43\textwidth}
@@ -380,20 +380,23 @@
     \end{column}
   \end{columns}
   \vspace{-0.5em}
-  \footnotesize Synthetic control gaps for both zones are small and transient ---
-  no evidence of sustained employment gains from Paradise displacement.
+  \footnotesize Both zones trail their synthetic controls, and by 2024 the gaps have widened to
+  $-7.1$ index points in each --- no evidence of employment gains from
+  Paradise displacement.
 \end{frame}
 
 \begin{frame}{Interpretation: Net Butte County Effect}
   \begin{itemize}
-    \item Paradise lost roughly \textbf{3,200 jobs} (5,258 $\to$ 2,063) post-fire
-    \item Chico \emph{net change}: $\approx -834$ jobs (49,029 $\to$ 48,195)
-    \item Other Butte net change: $\approx -778$ jobs (25,692 $\to$ 24,914)
+    \item Paradise lost roughly \textbf{3,300 jobs} (5,258 $\to$ 1,916), 2017--2024
+    \item Chico \emph{net change}: $-1{,}051$ jobs (49,029 $\to$ 47,978)
+    \item Other Butte net change: $-630$ jobs (25,692 $\to$ 25,062)
     \item \textbf{No evidence of significant employment displacement to Chico}
-    \item DiD using Rest-of-CA as control (instead of Butte) gives similar
-          point estimates, suggesting \textbf{minimal bias} in the main DiD
-    \item Health care loss in Paradise ($-18.4$) did not appear to relocate
-          locally --- likely reflects permanent loss of the facility base
+    \item Tract-level DiD is similar with either control: $-783$ jobs per tract
+          (rest of Butte) vs.\ $-893$ (rest of CA). Difference $= 110$, $p = 0.07$:
+          the Butte control, if anything, \textbf{understates} the loss
+    \item Health care: Paradise lost 2,377 jobs (2017--2024) while Chico gained
+          2,074 ($+19\%$), but the rest of CA grew $+24\%$ ---
+          no clear sign that Paradise's jobs relocated to Chico
   \end{itemize}
 \end{frame}
 
@@ -401,12 +404,13 @@
 \section{Migration}
 % =======================================================================
 
-\begin{frame}{Where Did Paradise Residents Go?}
+\begin{frame}{Where Did Butte County Residents Go?}
   \begin{figure}
     \centering
     \includegraphics[width=0.85\textwidth,height=5.5cm,keepaspectratio]{migration_pre_post_comparison.png}
     \caption{IRS SOI county-to-county migration from Butte County:
-    average annual outflows to top destinations, pre-fire vs.\ post-fire.}
+    average annual outflows to top destinations, pre-fire (2015--2018) vs.\
+    post-fire (2018--2022).}
   \end{figure}
 \end{frame}
 
@@ -415,21 +419,68 @@
     \begin{column}{0.55\textwidth}
       \begin{figure}
         \includegraphics[width=\linewidth,height=5cm,keepaspectratio]{migration_by_region.png}
-        \caption{\footnotesize Out-migration by Census region}
+        \caption{\footnotesize IRS out-migration by Census region, including small-county residual flows}
       \end{figure}
     \end{column}
     \begin{column}{0.43\textwidth}
       \begin{itemize}
-        \item Large spike in out-migration in tax year \textbf{2018--2019}
-        \item Most displacement stayed \textbf{within California}
-              --- nearby Sacramento Valley counties absorbed the majority
-        \item Modest increase in out-of-state flows, primarily to the
-              West and South regions
-        \item By 2021--2022, migration flows had normalized,
-              suggesting the initial displacement shock was largely complete
+        \item Out-migration spiked \textbf{33\%} in \textbf{2018--2019}
+              (6,247 $\to$ 8,292 households)
+        \item \textbf{65\%} stayed \textbf{within California}, about half of them
+              in nearby Sacramento Valley counties
+        \item Out-of-state moves rose faster: \textbf{+59\%}, vs.\ +22\% in-state;
+              mostly to the West and South
+        \item By 2021--2022, total outflows were back at pre-fire levels
       \end{itemize}
     \end{column}
   \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=5]{Where Paradise Residents Moved: Block-Group Flows}
+  \begin{columns}[T]
+    \begin{column}{0.6\textwidth}
+      \includegraphics[width=\linewidth]{migrate_paradise_destinations_2019.png}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \footnotesize
+      \setlength{\tabcolsep}{3pt}
+      \begin{tabular}{lrr}
+        \toprule
+        \textbf{One year later} & \textbf{2016--17} & \textbf{2018--19} \\
+        \midrule
+        Same block group   & 90\% & 46\% \\
+        Moved in county & 5\% & 30\% \\
+        Left county        &  4\% & 24\% \\
+        \bottomrule
+      \end{tabular}
+      \normalsize
+      \vspace{0.5em}
+      \begin{itemize}
+        \item \textbf{55\%} of movers stayed in Butte County
+        \item \textbf{Chico} was the top destination (23\%)
+        \item Moves to Chico: $\approx$180 $\to$ 2,600
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.3em}
+  \scriptsize Source: MIGRATE v1.0 (Agostini et al.\ 2026, IPUMS NHGIS), doi:10.18128/D052.V1;
+  \textit{Nat.\ Commun.}\ 17, 1265. Use shares rather than levels: MIGRATE understates
+  displacement (state estimates imply a population loss above 80\%).
+\end{frame}
+
+\begin{frame}{Housing: Just Over a Third of Active Homes Are Back}
+  \centering
+  \includegraphics[width=0.95\textwidth,height=3.9cm,keepaspectratio]{vacancy_active_addresses.png}
+  \footnotesize
+  \begin{itemize}
+    \item Active homes in Paradise fell \textbf{88\%}: 8,800 (2018 Q3) $\to$ 1,096 (2019 Q2);
+          \textbf{3,129} by 2023 Q4, or 36\% of the pre-fire count
+    \item Vacancy \emph{rate} alone misleads: 60\% in 2019 Q1, then 3\% in Q2, as USPS
+          reclassified about 8,000 homes from vacant to no-stat
+    \item Chico's active share barely moved; Other Butte fell from 79\% to 71\% by 2019 Q2
+  \end{itemize}
+  {\scriptsize Source: USPS/HUD, quarterly, 2016--2023. Active = total $-$ vacant $-$ no-stat.
+  Other Butte includes Magalia. Tracts redefined in 2023.}
 \end{frame}
 
 % =======================================================================
@@ -438,26 +489,27 @@
 
 \begin{frame}[shrink=5]{Summary of Findings}
   \begin{block}{Employment (DiD)}
-    Paradise lost $\approx$\textbf{26.5 jobs per census block} post-fire
-    (total $\approx$3,200 jobs). Effect is largest in Health Care and
-    concentrated across all earnings tiers.
+    Paradise lost $\approx$\textbf{26.8 jobs per census block} post-fire
+    (total $\approx$3,300 jobs). Effect is largest in Health Care and
+    spread across all earnings tiers.
   \end{block}
   \begin{block}{Synthetic Control}
-    By 2023, Paradise employment is \textbf{61\% below} the level predicted
+    By 2024, Paradise employment is \textbf{64\% below} the level predicted
     by its synthetic counterfactual. No sign of convergence.
   \end{block}
   \begin{block}{Spillovers and Migration}
-    Minimal employment spillovers to Chico. Displaced residents largely
-    relocated within California; out-migration normalized by 2021--2022.
+    No employment gains in Chico. 54\% of Paradise residents left their block group
+    in the fire year (vs.\ 10\% normally); over half of movers stayed in Butte County.
+    Outflows normalized by 2021--2022.
   \end{block}
 \end{frame}
 
 \begin{frame}{Discussion}
   \begin{itemize}
     \item The Camp Fire represents a \textbf{total destruction} event ---
-          employment has not recovered six years later
+          employment had not recovered by April 2024, over five years later
     \item The \textbf{health care sector} (clinics, hospital) was the single
-          largest employer; its loss is not offset by Chico's capacity
+          largest employer; Chico's health care growth did not outpace the state
     \item \textbf{Construction} is the one bright spot, consistent with
           ongoing rebuilding, but it has not pulled broader recovery
     \item \textbf{Policy implication}: Wildfire economic recovery requires
@@ -468,10 +520,6 @@
 
 \begin{frame}{Future Work}
   \begin{itemize}
-    \item Commute analysis (LODES OD): Did Paradise residents continue
-          working in Butte County from new residential locations?
-    \item USPS vacancy data: Residential vs.\ business vacancy dynamics
-          across the county ($\to$ housing supply recovery timeline)
     \item Extend migration analysis to 2022--2023 IRS data when available
     \item Wage effects: match LODES to Quarterly Census of Employment
           and Wages (QCEW) for wage-per-job analysis
@@ -536,21 +584,21 @@
       \toprule
       \textbf{Outcome} & \textbf{DiD Coef.} & \textbf{Std.\ Err.} & \textbf{p-value} \\
       \midrule
-      Total Jobs          & $-24.7$ & $2.3$ & $<0.001$\,*** \\
+      Total Jobs          & $-24.4$ & $2.1$ & $<0.001$\,*** \\
       \midrule
       Retail Trade        & $-3.0$  & $0.2$ & $<0.001$\,*** \\
-      Health Care         & $-7.6$  & $0.8$ & $<0.001$\,*** \\
+      Health Care         & $-7.6$  & $0.7$ & $<0.001$\,*** \\
       Accommodation \& Food & $-2.2$ & $0.1$ & $<0.001$\,*** \\
-      Construction        & $-1.1$  & $0.2$ & $<0.001$\,*** \\
-      Education           & $-2.0$  & $0.3$ & $<0.001$\,*** \\
-      Public Admin        & $-1.2$  & $0.2$ & $<0.001$\,*** \\
+      Construction        & $-1.1$  & $0.1$ & $<0.001$\,*** \\
+      Education           & $-1.9$  & $0.2$ & $<0.001$\,*** \\
+      Public Admin        & $-1.2$  & $0.1$ & $<0.001$\,*** \\
       \midrule
-      Low Earnings        & $-7.0$  & $0.7$ & $<0.001$\,*** \\
-      Medium Earnings     & $-8.6$  & $0.7$ & $<0.001$\,*** \\
-      High Earnings       & $-9.1$  & $0.9$ & $<0.001$\,*** \\
+      Low Earnings        & $-6.9$  & $0.7$ & $<0.001$\,*** \\
+      Medium Earnings     & $-8.5$  & $0.6$ & $<0.001$\,*** \\
+      High Earnings       & $-9.0$  & $0.8$ & $<0.001$\,*** \\
       \bottomrule
     \end{tabular}
-    \caption{DiD estimates, RAC (residence). $N = 36{,}283$. SE clustered by tract.}
+    \caption{DiD estimates, RAC (employed residents per block). $N = 39{,}643$. SE clustered by tract.}
   \end{table}
 \end{frame}
 
@@ -563,12 +611,13 @@
       \textbf{Year} & \textbf{Paradise} & \textbf{Synthetic} & \textbf{Gap} \\
       \midrule
       2017 & 100.0 & 100.0 &   0.0 \\
-      2018 &  97.7 & 102.9 &  $-5.2$ \\
-      2019 &  46.4 & 101.4 & $-55.0$ \\
-      2020 &  43.1 &  94.1 & $-51.0$ \\
-      2021 &  39.9 &  96.2 & $-56.2$ \\
-      2022 &  37.7 & 103.1 & $-65.4$ \\
-      2023 &  39.2 & 103.5 & $-64.3$ \\
+      2018 &  97.7 &  97.7 &   0.0 \\
+      2019 &  46.4 &  99.6 & $-53.2$ \\
+      2020 &  43.1 &  91.6 & $-48.5$ \\
+      2021 &  39.9 &  90.3 & $-50.4$ \\
+      2022 &  37.7 &  95.2 & $-57.5$ \\
+      2023 &  39.2 &  99.5 & $-60.2$ \\
+      2024 &  36.4 & 101.7 & $-65.3$ \\
       \bottomrule
     \end{tabular}
     \caption{Synthetic control results (WAC, total jobs). Index: 2017 = 100.
@@ -590,6 +639,7 @@
       2019 &  2,440 & 50,010 & 25,415 & 17,291 \\
       2021 &  2,100 & 44,921 & 24,475 & 16,419 \\
       2023 &  2,063 & 48,195 & 24,914 & 17,780 \\
+      2024 &  1,916 & 47,978 & 25,062 & 17,937 \\
       \bottomrule
     \end{tabular}
     \caption{Total workplace jobs (WAC) by geographic zone.

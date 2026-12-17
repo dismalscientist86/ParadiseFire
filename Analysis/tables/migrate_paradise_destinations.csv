@@ -1,0 +1,134 @@
+year,area,destination,flow,pct_of_movers
+2017,Butte County,Paradise,424.7,24.0
+2017,Butte County,Magalia & nearby ridge,330.4,18.6
+2017,Butte County,Chico,175.6,9.9
+2017,Rest of California,"Sacramento, CA",38.9,2.2
+2017,Butte County,Oroville area,36.9,2.1
+2017,Butte County,Other Butte,33.9,1.9
+2017,Rest of California,"Los Angeles, CA",27.7,1.6
+2017,Rest of California,"Shasta, CA",22.4,1.3
+2017,Rest of California,"Placer, CA",21.4,1.2
+2017,Rest of California,"Glenn, CA",20.0,1.1
+2017,Rest of California,"Tehama, CA",17.3,1.0
+2017,Rest of California,"Sonoma, CA",15.6,0.9
+2017,Out of state,"Pennington, SD",15.5,0.9
+2017,Rest of California,"Santa Clara, CA",15.5,0.9
+2017,Rest of California,"El Dorado, CA",15.4,0.9
+2017,Out of state,"Washoe, NV",15.3,0.9
+2017,Out of state,"Lane, OR",13.6,0.8
+2017,Rest of California,"San Luis Obispo, CA",13.2,0.7
+2017,Rest of California,"Sutter, CA",12.6,0.7
+2017,Out of state,"Deschutes, OR",12.1,0.7
+2017,Rest of California,"Alameda, CA",12.0,0.7
+2017,Out of state,"Doña Ana, NM",12.0,0.7
+2017,Rest of California,"Orange, CA",11.4,0.6
+2017,Rest of California,"Tulare, CA",11.2,0.6
+2017,Out of state,"Uinta, WY",11.1,0.6
+2017,Rest of California,"Riverside, CA",11.1,0.6
+2018,Butte County,Chico,645.3,22.1
+2018,Butte County,Paradise,451.6,15.5
+2018,Butte County,Magalia & nearby ridge,358.9,12.3
+2018,Butte County,Other Butte,158.0,5.4
+2018,Butte County,Oroville area,130.3,4.5
+2018,Rest of California,"Sacramento, CA",67.1,2.3
+2018,Rest of California,"Placer, CA",66.4,2.3
+2018,Rest of California,"Tehama, CA",63.6,2.2
+2018,Rest of California,"Shasta, CA",51.0,1.8
+2018,Rest of California,"Sutter, CA",35.1,1.2
+2018,Rest of California,"Glenn, CA",32.8,1.1
+2018,Rest of California,"Alameda, CA",31.4,1.1
+2018,Rest of California,"Santa Clara, CA",27.3,0.9
+2018,Rest of California,"Contra Costa, CA",26.4,0.9
+2018,Rest of California,"Ventura, CA",24.0,0.8
+2018,Rest of California,"Riverside, CA",22.6,0.8
+2018,Rest of California,"Nevada, CA",20.5,0.7
+2018,Rest of California,"Lassen, CA",20.0,0.7
+2018,Rest of California,"Sonoma, CA",18.5,0.6
+2018,Rest of California,"San Joaquin, CA",18.2,0.6
+2018,Rest of California,"Fresno, CA",18.2,0.6
+2018,Out of state,"Washoe, NV",16.1,0.6
+2018,Rest of California,"Solano, CA",15.0,0.5
+2018,Rest of California,"El Dorado, CA",14.6,0.5
+2018,Rest of California,"Los Angeles, CA",14.5,0.5
+2018,Rest of California,"Yuba, CA",14.2,0.5
+2018,Rest of California,"Mendocino, CA",14.0,0.5
+2018,Rest of California,"Yolo, CA",13.6,0.5
+2018,Rest of California,"Plumas, CA",11.9,0.4
+2018,Rest of California,"San Diego, CA",10.6,0.4
+2018,Rest of California,"Santa Cruz, CA",10.6,0.4
+2018,Rest of California,"Stanislaus, CA",10.3,0.4
+2018,Out of state,"Weber, UT",10.2,0.4
+2018,Out of state,"Maricopa, AZ",10.1,0.3
+2019,Butte County,Chico,2600.5,23.0
+2019,Butte County,Paradise,1387.3,12.3
+2019,Butte County,Magalia & nearby ridge,1003.9,8.9
+2019,Butte County,Oroville area,661.2,5.8
+2019,Butte County,Other Butte,570.4,5.0
+2019,Rest of California,"Tehama, CA",484.8,4.3
+2019,Rest of California,"Sacramento, CA",382.7,3.4
+2019,Rest of California,"Shasta, CA",331.5,2.9
+2019,Rest of California,"Placer, CA",316.3,2.8
+2019,Rest of California,"Glenn, CA",237.4,2.1
+2019,Rest of California,"Sutter, CA",197.2,1.7
+2019,Rest of California,"Nevada, CA",127.7,1.1
+2019,Rest of California,"Yolo, CA",114.4,1.0
+2019,Rest of California,"Sonoma, CA",95.6,0.8
+2019,Rest of California,"San Joaquin, CA",95.1,0.8
+2019,Rest of California,"Yuba, CA",94.7,0.8
+2019,Rest of California,"Solano, CA",91.6,0.8
+2019,Rest of California,"Santa Clara, CA",85.2,0.8
+2019,Rest of California,"Contra Costa, CA",76.8,0.7
+2019,Rest of California,"Plumas, CA",74.0,0.7
+2019,Rest of California,"Alameda, CA",73.0,0.6
+2019,Rest of California,"Stanislaus, CA",67.5,0.6
+2019,Out of state,"Washoe, NV",65.3,0.6
+2019,Rest of California,"El Dorado, CA",61.7,0.5
+2019,Rest of California,"Lassen, CA",61.6,0.5
+2019,Rest of California,"Mendocino, CA",56.9,0.5
+2019,Rest of California,"Humboldt, CA",56.9,0.5
+2019,Out of state,"Jackson, OR",50.1,0.4
+2019,Rest of California,"Riverside, CA",48.3,0.4
+2019,Rest of California,"Monterey, CA",46.4,0.4
+2019,Rest of California,"Orange, CA",46.4,0.4
+2019,Rest of California,"San Diego, CA",46.3,0.4
+2019,Rest of California,"Lake, CA",39.1,0.3
+2019,Out of state,"Deschutes, OR",39.0,0.3
+2019,Rest of California,"Santa Cruz, CA",37.9,0.3
+2019,Out of state,"Maricopa, AZ",37.7,0.3
+2019,Rest of California,"Los Angeles, CA",35.8,0.3
+2019,Rest of California,"Napa, CA",34.1,0.3
+2019,Rest of California,"San Bernardino, CA",33.9,0.3
+2019,Rest of California,"Fresno, CA",31.9,0.3
+2019,Out of state,"Clark, NV",31.6,0.3
+2019,Rest of California,"Del Norte, CA",28.3,0.3
+2019,Rest of California,"Colusa, CA",28.3,0.3
+2019,Rest of California,"Ventura, CA",27.6,0.2
+2019,Rest of California,"Merced, CA",26.3,0.2
+2019,Out of state,"Lane, OR",25.4,0.2
+2019,Rest of California,"San Luis Obispo, CA",24.3,0.2
+2019,Out of state,"Curry, OR",22.9,0.2
+2019,Rest of California,"Tulare, CA",22.2,0.2
+2019,Out of state,"Mohave, AZ",21.8,0.2
+2019,Rest of California,"Amador, CA",21.8,0.2
+2019,Rest of California,"Kern, CA",21.3,0.2
+2019,Out of state,"Lyon, NV",20.5,0.2
+2019,Rest of California,"Siskiyou, CA",19.8,0.2
+2019,Out of state,"Canyon, ID",18.9,0.2
+2019,Rest of California,"Marin, CA",18.8,0.2
+2019,Out of state,"Josephine, OR",18.4,0.2
+2019,Rest of California,"Tuolumne, CA",17.9,0.2
+2019,Rest of California,"San Mateo, CA",17.4,0.2
+2019,Rest of California,"Calaveras, CA",17.0,0.2
+2019,Out of state,"Coos, OR",13.6,0.1
+2019,Out of state,"Ada, ID",13.3,0.1
+2019,Rest of California,"San Francisco, CA",13.1,0.1
+2019,Out of state,"El Paso, CO",12.9,0.1
+2019,Out of state,"King, WA",12.1,0.1
+2019,Out of state,"Kitsap, WA",11.5,0.1
+2019,Out of state,"Marion, OR",11.0,0.1
+2019,Out of state,"Clackamas, OR",10.9,0.1
+2019,Out of state,"Flathead, MT",10.6,0.1
+2019,Out of state,"Douglas, NV",10.6,0.1
+2019,Out of state,"Pierce, WA",10.5,0.1
+2019,Out of state,"Douglas, OR",10.4,0.1
+2019,Out of state,"Washington, OR",10.3,0.1

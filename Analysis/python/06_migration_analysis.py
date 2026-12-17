@@ -126,11 +126,13 @@ def process_butte_outflows(data: dict) -> pd.DataFrame:
             (df["y1_countyfips"].str.zfill(3) == BUTTE_COUNTY_FIPS)
         ].copy()
 
-        # Filter to actual county destinations (exclude summary rows)
-        # Summary rows have y2_countyfips in [000, 001, 003] or y2_statefips in [96, 97, 98]
+        # Keep actual county destinations. Summary rows use pseudo-state codes
+        # (57-59, 96-98) or county 000. Codes 001 and 003 are real counties within
+        # real states (e.g. Alameda CA, Clark NV). Compare as integers: files from
+        # 2020-2021 onward are not zero-padded.
         butte_out = butte_out[
-            ~butte_out["y2_statefips"].isin(["96", "97", "98"]) &
-            ~butte_out["y2_countyfips"].isin(["000", "001", "003"])
+            (butte_out["y2_statefips"].astype(int) <= 56) &
+            (butte_out["y2_countyfips"].astype(int) != 0)
         ]
 
         # Also exclude "non-migrants" (same county)
@@ -164,7 +166,10 @@ def process_butte_outflows(data: dict) -> pd.DataFrame:
 
     # Create readable destination name
     if "y2_countyname" in combined.columns:
-        combined["dest_name"] = combined["y2_countyname"]
+        # Include the state: county names repeat (e.g. Clark County NV and WA)
+        combined["dest_name"] = (
+            combined["y2_countyname"].str.strip() + ", " + combined["y2_state"].str.strip()
+        )
     else:
         combined["dest_name"] = combined["dest_fips"]
 
@@ -184,9 +189,11 @@ def analyze_migration_patterns(outflows: pd.DataFrame) -> pd.DataFrame:
 
     agg.columns = ["year", "dest_fips", "dest_name", "returns", "exemptions", "agi"]
 
-    # Add period indicator
-    agg["period"] = agg["year"].apply(
-        lambda y: "pre_fire" if y in PRE_FIRE_YEARS else "post_fire"
+    # Add period indicator. Years before PRE_FIRE_YEARS belong to neither period.
+    agg["period"] = np.select(
+        [agg["year"].isin(PRE_FIRE_YEARS), agg["year"].isin(POST_FIRE_YEARS)],
+        ["pre_fire", "post_fire"],
+        default="earlier",
     )
 
     return agg
@@ -392,9 +399,46 @@ def plot_fire_year_spike(agg: pd.DataFrame, top_n: int = 10, save: bool = True):
     return fig
 
 
-def aggregate_by_region(outflows: pd.DataFrame) -> pd.DataFrame:
+def load_region_residuals(data: dict) -> pd.DataFrame:
     """
-    Aggregate migration by California vs Census regions.
+    IRS "Other flows" rows: moves to counties too small to list individually,
+    reported by region (58/000 = same state; 59/001,003,005,007 = other states by
+    Census region). They hold over half of Butte's out-of-state moves.
+
+    Checks that listed counties plus these rows reproduce the IRS US total.
+    """
+    region_codes = {
+        (58, 0): "California", (59, 1): "Northeast", (59, 3): "Midwest",
+        (59, 5): "South", (59, 7): "West",
+    }
+    rows = []
+    for year, df in data.items():
+        b = df[
+            (df["y1_statefips"].astype(int) == int(BUTTE_STATE_FIPS)) &
+            (df["y1_countyfips"].astype(int) == int(BUTTE_COUNTY_FIPS))
+        ].copy()
+        st, co = b["y2_statefips"].astype(int), b["y2_countyfips"].astype(int)
+        for col in ["n1", "n2", "agi"]:
+            b[col] = pd.to_numeric(b[col], errors="coerce")
+        listed = b.loc[(st <= 56) & (co != 0) & ~((st == 6) & (co == 7)), "n1"].sum()
+        total = b.loc[(st == 97) & (co == 0), "n1"].iloc[0]
+        residual = 0
+        for (s, c), region in region_codes.items():
+            r = b[(st == s) & (co == c) & (b["n1"] > 0)]
+            if len(r):
+                residual += r["n1"].sum()
+                rows.append({"year": year, "region": region,
+                             **r[["n1", "n2", "agi"]].sum().to_dict()})
+        if abs(listed + residual - total) > 0.01 * total:
+            print(f"  WARNING {year}: regions sum to {listed + residual:,.0f}, "
+                  f"IRS US total is {total:,.0f}")
+    return pd.DataFrame(rows)
+
+
+def aggregate_by_region(outflows: pd.DataFrame, residuals: pd.DataFrame) -> pd.DataFrame:
+    """
+    Aggregate migration by California vs Census regions, including the IRS
+    "Other flows" residuals from load_region_residuals().
     """
     df = outflows.copy()
 
@@ -410,6 +454,7 @@ def aggregate_by_region(outflows: pd.DataFrame) -> pd.DataFrame:
     df["region"] = df["dest_state"].apply(get_region)
 
     # Aggregate by year and region
+    df = pd.concat([df, residuals], ignore_index=True)
     region_agg = df.groupby(["year", "region"]).agg({
         "n1": "sum",
         "n2": "sum",
@@ -421,11 +466,11 @@ def aggregate_by_region(outflows: pd.DataFrame) -> pd.DataFrame:
     return region_agg
 
 
-def plot_migration_by_region(outflows: pd.DataFrame, save: bool = True):
+def plot_migration_by_region(outflows: pd.DataFrame, residuals: pd.DataFrame, save: bool = True):
     """
     Plot migration trends: California vs out-of-state by Census region.
     """
-    region_agg = aggregate_by_region(outflows)
+    region_agg = aggregate_by_region(outflows, residuals)
 
     # Ensure consistent year ordering
     year_order = sorted(region_agg["year"].unique())
@@ -561,7 +606,7 @@ def run_migration_analysis():
     plot_top_destinations_by_year(agg, top_n=10)
     plot_pre_post_comparison(comparison, top_n=15)
     plot_fire_year_spike(agg, top_n=10)
-    plot_migration_by_region(outflows)
+    plot_migration_by_region(outflows, load_region_residuals(data))
 
     # Save processed data
     output_path = DATA_DIR / "migration" / "butte_outflows_processed.csv"

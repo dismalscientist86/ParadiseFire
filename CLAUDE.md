@@ -20,7 +20,7 @@ ParadiseFire/
 │   ├── graphs/
 │   │   ├── descriptive/       # Bar charts, % change, DiD plot (04_visualizations.py)
 │   │   ├── synthetic_control/ # Synth control + placebo plots (05_synthetic_control.py)
-│   │   ├── migration/         # IRS SOI migration plots (06_migration_analysis.py)
+│   │   ├── migration/         # IRS SOI (06) and MIGRATE (10) migration plots
 │   │   ├── commute/           # OD commute plots (07_commute_analysis.py)
 │   │   ├── spillover/         # Spillover + vacancy plots (08_spillover_analysis.py)
 │   │   ├── homelessness/      # PIT count plots (09_homelessness_analysis.py)
@@ -30,7 +30,7 @@ ParadiseFire/
 │   │   ├── _legacy/           # Superseded/experimental Stata scripts
 │   │   └── logs/              # Stata run logs
 │   ├── python/
-│   │   ├── [01-09_*.py]       # Analysis scripts (run in order; see run_analysis.py)
+│   │   ├── [01-10_*.py]       # Analysis scripts (run in order; see run_analysis.py)
 │   │   ├── config.py          # Paths and constants
 │   │   ├── utils.py           # Shared utilities (load_california_tract_data, etc.)
 │   │   ├── run_analysis.py    # Pipeline orchestrator for steps 01-04
@@ -56,7 +56,7 @@ pip install -r requirements.txt
 python run_analysis.py --all
 
 # Or run individual steps:
-python 01_download_data.py                    # Download LODES data (2013-2023)
+python 01_download_data.py                    # Download LODES data (2013-2024)
 python 02_extract_process.py                  # Extract Butte County, identify Paradise
 python 03_analysis.py --data wac              # Run diff-in-diff regressions
 python 04_visualizations.py                   # Generate all plots
@@ -69,6 +69,9 @@ python 05_synthetic_control.py --placebo --exclude-2020  # Placebo tests excludi
 # Migration and commute analyses (standalone, not part of run_analysis.py pipeline)
 python 06_migration_analysis.py                # IRS SOI migration analysis
 python 07_commute_analysis.py                  # OD commute pattern analysis
+
+# MIGRATE block-group flows (needs migrate_YYYY.zip in Analysis/data/migration/)
+python 10_migrate_analysis.py                  # First run scans a 3 GB file; then cached
 
 # Spillover analysis (employment + housing vacancy)
 python 08_spillover_analysis.py                # Full spillover analysis
@@ -88,6 +91,7 @@ python 08_spillover_analysis.py --exclude-2020 # Exclude COVID year
 - `07_commute_analysis.py`: LODES Origin-Destination commute pattern analysis (pre/post fire)
 - `08_spillover_analysis.py`: Employment and housing vacancy spillover effects on Chico/Butte County
 - `09_homelessness_analysis.py`: HUD Point-in-Time homelessness counts analysis (CA-519 CoC)
+- `10_migrate_analysis.py`: MIGRATE (IPUMS NHGIS) block-group migration flows out of Paradise, with IRS cross-check
 - `run_analysis.py`: Pipeline orchestrator for steps 01-04 (supports `--all`, `--download`, `--process`, `--analyze`, `--visualize`)
 
 **Other Python utilities:**
@@ -142,6 +146,7 @@ do 07_difference_in_difference.do  # Run diff-in-diff regressions
 - `CODE_DIR`: Auto-detected from script location (Dropbox)
 - `DATA_ROOT`: Set to `M:/ParadiseFire` (large data files stored externally)
 - Adjust `DATA_ROOT` if running on a different machine
+- `YEARS`: LODES years; `PRE_YEARS`/`POST_YEARS` derive from it. LODES is measured April 1, so 2018 is pre-fire
 
 **Stata (`00_master_setup.do`):**
 Sets global macros based on `c(username)`. Each collaborator has a conditional block setting file paths. To add a new user, add a conditional block in `00_master_setup.do`.
@@ -153,6 +158,8 @@ Sets global macros based on `c(username)`. Each collaborator has a conditional b
 **Synthetic Control:** Creates a weighted combination of other California tracts that best match Paradise's pre-fire employment trends. Excludes Butte County donors to avoid spillover effects. Includes placebo tests for statistical inference.
 
 **Migration Analysis:** Uses IRS Statistics of Income county-to-county migration data to track where Butte County residents moved after the fire. Compares outflow patterns in pre-fire (2015-2018) and post-fire (2018-2022) periods.
+
+**MIGRATE Analysis:** Uses MIGRATE v1.0 block-group flows (2010 geography) to show where Paradise residents specifically moved, including within Butte County, which IRS data cannot. Use destination shares rather than levels; see README for caveats. Terms of use bar redistribution: never commit the zips or block-group extracts (kept in `DATA_DIR/migration/migrate/`).
 
 **Commute Analysis:** Uses LODES Origin-Destination data to examine commute patterns — where Paradise residents worked and where Paradise workers lived — and how these patterns shifted after the fire.
 

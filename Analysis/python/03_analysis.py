@@ -11,6 +11,7 @@ from config import (
     DATA_DIR,
     GRAPHS_DIR,
     TABLES_DIR,
+    LAST_PRE_YEAR,
     LODES_VARS,
     TOP_INDUSTRIES,
     TOP_INDUSTRY_NAMES,
@@ -82,7 +83,7 @@ def calculate_percent_change(df: pd.DataFrame, base_year: int = 2017, value_cols
     return result
 
 
-def prepare_did_data(df: pd.DataFrame, treatment_year: int = 2018) -> pd.DataFrame:
+def prepare_did_data(df: pd.DataFrame, treatment_year: int = LAST_PRE_YEAR) -> pd.DataFrame:
     """
     Prepare data for difference-in-differences analysis.
 

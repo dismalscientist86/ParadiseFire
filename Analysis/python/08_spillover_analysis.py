@@ -25,6 +25,9 @@ from config import (
     TABLES_DIR,
     PARADISE_TRACTS,
     BUTTE_COUNTY_FIPS,
+    LAST_PRE_YEAR,
+    POST_YEARS,
+    PRE_YEARS,
     YEARS,
     LODES_VARS,
     TOP_INDUSTRIES,
@@ -50,9 +53,6 @@ CHICO_TRACTS = [
     "06007001300", "06007001400",
     "06007001602",
 ]
-FIRE_YEAR = 2017  # last clean pre-treatment year
-PRE_YEARS = [2013, 2014, 2015, 2016, 2017]
-POST_YEARS = [2018, 2019, 2020, 2021, 2022, 2023]
 
 ZONE_NAMES = {
     0: "Paradise",
@@ -352,17 +352,28 @@ def decompose_by_industry(zone_year_df: pd.DataFrame, industries: list = None) -
 
 def quantify_did_bias(df_california: pd.DataFrame) -> pd.DataFrame:
     """
-    Re-estimate Paradise DiD using non-Butte California as control,
-    then compare to original Butte-control estimates to quantify bias.
+    Compare Paradise DiD estimates using Butte vs. non-Butte California controls.
 
-    If positive spillovers inflated the Butte control, the Butte-control
-    DiD underestimates Paradise's loss. Bias = Butte_DiD - CA_DiD.
+    Both sides use the same specification so that they can be differenced:
+    tract-level jobs, balanced panel, year fixed effects, post = after 2018 (LODES
+    measures jobs on April 1, so 2018 is pre-fire, as in 03_analysis.py), and
+    standard errors clustered by tract. The block-level coefficients saved by
+    03_analysis.py are in jobs per block and are NOT comparable.
+
+    bias = Butte-control DiD - CA-control DiD
+         = (change in CA tracts) - (change in Butte control tracts).
+    Negative bias: Butte controls grew more than CA (positive spillovers), so the
+    main DiD overstates Paradise's loss. Positive bias: Butte controls grew less,
+    so the main DiD understates it. Its standard error comes from the
+    equivalent regression on the control tracts alone.
+
+    Clustered SEs on the Paradise estimates rest on only 4 treated tracts and are
+    likely too small; the bias SE rests on all Butte control tracts.
     """
-    # DiD with California control: Paradise (zone 0) vs Rest of CA (zone 3)
-    ca_df = df_california[df_california["zone"].isin([0, 3])].copy()
-    ca_df["paradise"] = (ca_df["zone"] == 0).astype(int)
-    ca_df["post"] = ca_df["year"].isin(POST_YEARS).astype(int)
-    ca_df["did"] = ca_df["post"] * ca_df["paradise"]
+    n_years = df_california["year"].nunique()
+    balanced = df_california.groupby("tract")["year"].transform("nunique") == n_years
+    df = df_california[balanced].copy()
+    df["post"] = (df["year"] > LAST_PRE_YEAR).astype(int)
 
     outcomes = {
         "Total Jobs": "c000",
@@ -374,64 +385,40 @@ def quantify_did_bias(df_california: pd.DataFrame) -> pd.DataFrame:
         "Public Administration": "cns20",
     }
 
-    ca_results = []
-    for name, var in outcomes.items():
-        if var not in ca_df.columns:
-            continue
-        formula = f"{var} ~ did + paradise + C(year)"
-        try:
-            model = smf.ols(formula, data=ca_df).fit(cov_type="HC1")
-            ca_results.append({
-                "outcome": name,
-                "variable": var,
-                "did_ca_control": model.params.get("did", np.nan),
-                "se_ca_control": model.bse.get("did", np.nan),
-                "pval_ca_control": model.pvalues.get("did", np.nan),
-            })
-        except Exception as e:
-            print(f"  Error for {name}: {e}")
-
-    ca_results_df = pd.DataFrame(ca_results)
-
-    # Load original Butte-control results if available (saved by 03_analysis.py)
-    butte_results_path = TABLES_DIR / "did_results_wac.csv"
-    if butte_results_path.exists():
-        butte_df = pd.read_csv(butte_results_path)
-        # Merge
-        merged = ca_results_df.merge(
-            butte_df[["name", "did_coef", "did_se"]].rename(columns={
-                "name": "outcome", "did_coef": "did_butte_control", "did_se": "se_butte_control"
-            }),
-            on="outcome", how="left",
+    def did(sample, treated, var):
+        d = sample.assign(treated=treated.astype(int))
+        d["did"] = d["treated"] * d["post"]
+        m = smf.ols(f"{var} ~ did + treated + C(year)", data=d).fit(
+            cov_type="cluster", cov_kwds={"groups": d["tract"]}
         )
-        merged["bias_estimate"] = merged["did_butte_control"] - merged["did_ca_control"]
-    else:
-        print("  Original DiD results not found. Running Butte-control DiD...")
-        butte_df = df_california[df_california["zone"].isin([0, 1, 2])].copy()
-        butte_df["paradise"] = (butte_df["zone"] == 0).astype(int)
-        butte_df["post"] = butte_df["year"].isin(POST_YEARS).astype(int)
-        butte_df["did"] = butte_df["post"] * butte_df["paradise"]
+        return m.params["did"], m.bse["did"], m.pvalues["did"]
 
-        butte_results = []
-        for name, var in outcomes.items():
-            if var not in butte_df.columns:
-                continue
-            formula = f"{var} ~ did + paradise + C(year)"
-            try:
-                model = smf.ols(formula, data=butte_df).fit(cov_type="HC1")
-                butte_results.append({
-                    "outcome": name,
-                    "did_butte_control": model.params.get("did", np.nan),
-                    "se_butte_control": model.bse.get("did", np.nan),
-                })
-            except Exception:
-                pass
+    vs_butte = df[df["zone"].isin([0, 1, 2])]
+    vs_ca = df[df["zone"].isin([0, 3])]
+    controls = df[df["zone"].isin([1, 2, 3])]
+    print(f"   Balanced tracts: {vs_butte.loc[vs_butte['zone'] == 0, 'tract'].nunique()} Paradise, "
+          f"{vs_butte.loc[vs_butte['zone'] != 0, 'tract'].nunique()} other Butte, "
+          f"{vs_ca.loc[vs_ca['zone'] == 3, 'tract'].nunique()} rest of CA")
 
-        butte_results_df = pd.DataFrame(butte_results)
-        merged = ca_results_df.merge(butte_results_df, on="outcome", how="left")
-        merged["bias_estimate"] = merged["did_butte_control"] - merged["did_ca_control"]
+    rows = []
+    for name, var in outcomes.items():
+        if var not in df.columns:
+            continue
+        b, b_se, b_p = did(vs_butte, vs_butte["zone"] == 0, var)
+        c, c_se, c_p = did(vs_ca, vs_ca["zone"] == 0, var)
+        spill, spill_se, spill_p = did(controls, controls["zone"] != 3, var)
+        pre_mean = df.loc[(df["zone"] == 0) & (df["post"] == 0), var].mean()
+        rows.append({
+            "outcome": name, "variable": var,
+            "did_ca_control": c, "se_ca_control": c_se, "pval_ca_control": c_p,
+            "did_butte_control": b, "se_butte_control": b_se, "pval_butte_control": b_p,
+            "bias_estimate": -spill, "se_bias": spill_se, "pval_bias": spill_p,
+            "paradise_pre_mean": pre_mean,
+            "bias_pct_of_pre_mean": 100 * -spill / pre_mean,
+        })
+        assert np.isclose(b - c, -spill, atol=1e-6), f"bias identity fails for {var}"
 
-    return merged
+    return pd.DataFrame(rows)
 
 
 # ============================================================================
@@ -565,8 +552,15 @@ def aggregate_vacancy_by_zone(df: pd.DataFrame) -> pd.DataFrame:
         ams_bus=("ams_bus", "sum"),
         res_vac=("res_vac", "sum"),
         bus_vac=("bus_vac", "sum"),
+        res_nostat=("nostat_res", "sum"),
         n_tracts=("geoid", "nunique"),
     ).reset_index()
+
+    # Vacancy rates alone are misleading after the fire: in 2019 Q2 USPS moved most
+    # burned Paradise homes from "vacant" to "no-stat" (no longer served), which looks
+    # like a recovery. ams_res includes both groups, so active = total - vacant - no-stat.
+    agg["res_active"] = agg["ams_res"] - agg["res_vac"] - agg["res_nostat"]
+    agg["res_active_share"] = 100 * agg["res_active"] / agg["ams_res"]
 
     agg["res_vacancy_rate"] = np.where(
         agg["ams_res"] > 0, 100 * agg["res_vac"] / agg["ams_res"], np.nan
@@ -810,7 +804,7 @@ def plot_vacancy_trends(
     vac_agg: pd.DataFrame,
     rate_col: str = "res_vacancy_rate",
     ylabel: str = "Residential Vacancy Rate (%)",
-    title: str = "Residential Vacancy Rates by Zone",
+    title: str = "Residential Vacancy Rates by Zone (no-stat addresses not counted as vacant)",
     filename: str = "spillover_vacancy_trends.png",
     save: bool = True,
 ) -> plt.Figure:
@@ -840,6 +834,54 @@ def plot_vacancy_trends(
         plt.savefig(filepath, dpi=150, bbox_inches="tight")
         print(f"  Saved: {filepath}")
 
+    return fig
+
+
+def plot_active_addresses(vac_agg: pd.DataFrame, save: bool = True) -> plt.Figure:
+    """Paradise homes by USPS status, and active share of addresses by zone."""
+    ink, muted, grid = "#191919", "#666666", "#e1e0d9"
+    fire = 2018 + 10.25 / 12  # November 8, 2018
+    # Counts are as of quarter end
+    df = vac_agg.assign(t=vac_agg["year_quarter"] + 0.25)
+    p = df[df["zone"] == 0].sort_values("t")
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5), gridspec_kw={"wspace": 0.18})
+    ax1.stackplot(
+        p["t"], p["res_active"], p["res_vac"], p["res_nostat"],
+        colors=["#257de0", "#f47230", "#c3c2b7"], edgecolor="white", linewidth=1,
+        labels=["Active", "Vacant", "No-stat (not served)"],
+    )
+    ax1.set_ylim(0, 17000)
+    ax1.set_yticks(range(0, 15001, 5000), [f"{v:,}" for v in range(0, 15001, 5000)])
+    ax1.set_title("Paradise residential addresses by USPS status", loc="left",
+                  fontsize=13, color=ink)
+    ax1.legend(loc="upper left", ncol=3, frameon=False, fontsize=10.5, handlelength=1)
+
+    for zone_id, color in [(1, "#00b894"), (2, "#6a4ce2"), (0, "#257de0")]:
+        z = df[df["zone"] == zone_id].sort_values("t")
+        ax2.plot(z["t"], z["res_active_share"], color=color, linewidth=2.2)
+        ax2.annotate(f"{ZONE_NAMES[zone_id]} {z['res_active_share'].iloc[-1]:.0f}%",
+                     (z["t"].iloc[-1], z["res_active_share"].iloc[-1]), xytext=(6, 0),
+                     textcoords="offset points", va="center", fontsize=11, color=ink)
+    ax2.set_ylim(0, 100)
+    ax2.set_yticks(range(0, 101, 25), [f"{v}%" for v in range(0, 101, 25)])
+    ax2.set_title("Active share of residential addresses", loc="left", fontsize=13, color=ink)
+
+    for ax in (ax1, ax2):
+        ax.axvline(fire, ymax=0.9, color=muted, linestyle="--", linewidth=1.5)
+        ax.set_xlim(2016.25, 2024)
+        ax.set_xticks(range(2017, 2025))
+        ax.grid(axis="y", color=grid, linewidth=0.8)
+        ax.set_axisbelow(True)
+        ax.tick_params(length=0, colors=muted, labelsize=10.5)
+        for side in ax.spines.values():
+            side.set_visible(False)
+    ax2.text(fire + 0.08, 3, "Camp Fire", fontsize=10.5, color=muted)
+
+    if save:
+        filepath = GRAPHS_SPILLOVER / "vacancy_active_addresses.png"
+        fig.savefig(filepath, dpi=150, bbox_inches="tight", facecolor="white")
+        print(f"  Saved: {filepath}")
     return fig
 
 
@@ -1035,6 +1077,7 @@ def run_spillover_analysis(
                 print(f"   {ZONE_NAMES[zone_id]:<15} Q3 2018: {pre_str:>8}  Q1 2019: {post_str:>8}")
 
             print("\n4. Generating vacancy visualizations...")
+            plot_active_addresses(vac_agg)
             plot_vacancy_trends(vac_agg)
             plot_vacancy_trends(
                 vac_agg,
@@ -1059,7 +1102,7 @@ def run_spillover_analysis(
 
     print("\n" + "=" * 70)
     print("Spillover analysis complete.")
-    print(f"Graphs saved to: {GRAPHS_DIR}")
+    print(f"Graphs saved to: {GRAPHS_SPILLOVER}")
     print(f"Tables saved to: {TABLES_DIR}")
     print(f"Data saved to: {DATA_DIR}")
     print("=" * 70)

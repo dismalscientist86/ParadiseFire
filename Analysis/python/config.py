@@ -51,7 +51,13 @@ BUTTE_COUNTY_FIPS = "06007"
 PARADISE_TRACTS = ["06007001800", "06007001900", "06007002000", "06007002100"]
 
 # Data years
-YEARS = list(range(2013, 2024))  # 2013-2023
+YEARS = list(range(2013, 2025))  # 2013-2024 (LODES 8.5)
+
+# Pre/post fire periods, shared by all LODES analyses. LODES measures jobs as of
+# April 1, so 2018 precedes the November 2018 fire and 2019 is the first treated year.
+LAST_PRE_YEAR = 2018
+PRE_YEARS = [y for y in YEARS if y <= LAST_PRE_YEAR]
+POST_YEARS = [y for y in YEARS if y > LAST_PRE_YEAR]
 
 # Job types
 JOB_TYPES = ["JT00"]  # All jobs; can add JT01-JT05 for specific job types

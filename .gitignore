@@ -6,3 +6,7 @@ __pycache__/
 *.pyc
 *.lnk
 Analysis/programs/logs/
+
+# MIGRATE (IPUMS NHGIS): redistribution not permitted
+Analysis/data/migration/migrate_*
+*.crdownload

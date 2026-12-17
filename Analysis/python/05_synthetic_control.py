@@ -12,18 +12,14 @@ from pathlib import Path
 from config import (
     DATA_DIR,
     GRAPHS_SYNTH,
+    POST_YEARS,
+    PRE_YEARS,
     TABLES_DIR,
     PARADISE_TRACTS,
     BUTTE_COUNTY_FIPS,
 )
 from utils import load_california_tract_data, synthetic_control_weights
 
-# Pre-treatment years (before Nov 2018 fire)
-# Note: 2018 LODES is annual data and the Camp Fire was Nov 2018,
-# so 2018 is partially treated — exclude it from pre-period.
-PRE_YEARS = [2013, 2014, 2015, 2016, 2017]
-POST_YEARS = [2018, 2019, 2020, 2021, 2022, 2023]
-FIRE_YEAR = 2017  # last clean pre-treatment year
 
 
 

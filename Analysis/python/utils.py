@@ -9,7 +9,7 @@ import pandas as pd
 import numpy as np
 from scipy.optimize import minimize
 
-from config import DATA_DIR
+from config import DATA_DIR, YEARS
 
 
 def load_california_tract_data(data_type: str = "wac") -> pd.DataFrame:
@@ -39,7 +39,7 @@ def load_california_tract_data(data_type: str = "wac") -> pd.DataFrame:
 
     all_data = []
 
-    for year in range(2013, 2024):
+    for year in YEARS:
         filepath = data_dir / f"ca_{data_type}_S000_JT00_{year}.csv"
         if not filepath.exists():
             print(f"  Skipping {year} - file not found")

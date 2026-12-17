@@ -125,7 +125,7 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description="Download LODES data for California")
-    parser.add_argument("--years", type=int, nargs="+", help="Years to download (default: 2013-2023)")
+    parser.add_argument("--years", type=int, nargs="+", help="Years to download (default: 2013-2024)")
     parser.add_argument("--start-year", type=int, help="Start year (alternative to --years)")
     parser.add_argument("--end-year", type=int, help="End year (alternative to --years)")
 
@@ -135,7 +135,7 @@ if __name__ == "__main__":
         years = args.years
     elif args.start_year or args.end_year:
         start = args.start_year or 2013
-        end = args.end_year or 2023
+        end = args.end_year or 2024
         years = list(range(start, end + 1))
     else:
         years = None  # Use default from config
